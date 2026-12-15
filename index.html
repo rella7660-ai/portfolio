@@ -49,6 +49,8 @@
   .btn-blue:hover { background: var(--blue-deep); transform: translateY(-1px); box-shadow: 0 8px 24px rgba(0,113,227,.38); }
   .btn-ghost { background: transparent; color: var(--ink); border: 1.5px solid rgba(0,0,0,.18); }
   .btn-ghost:hover { border-color: var(--ink); }
+  .btn-video { background: linear-gradient(115deg, #0071e3, #7d4fe0); color: #fff; box-shadow: 0 4px 16px rgba(0,113,227,.26); }
+  .btn-video:hover { transform: translateY(-1px); box-shadow: 0 8px 24px rgba(125,79,224,.36); }
 
   /* ===== 数据亮点 ===== */
   .stats { max-width: 1080px; margin: 56px auto 0; padding: 0 24px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
@@ -79,6 +81,18 @@
   .tag:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
 
   /* ===== 作品画廊 ===== */
+  /* 作品类型切换器 */
+  .works-switcher { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px; box-shadow: var(--shadow); margin-bottom: 32px; }
+  .switcher-hint { text-align: center; color: var(--gray); font-size: 13.5px; margin-bottom: 14px; }
+  .works-tabs { display: flex; gap: 8px; }
+  .works-tab { flex: 1; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 10px; border: 1.5px solid var(--border); border-radius: 14px; background: var(--bg); color: var(--gray); font-size: 14px; font-weight: 700; cursor: pointer; transition: all .25s; }
+  .works-tab:hover { border-color: rgba(0,113,227,.4); color: var(--ink); }
+  .works-tab.active { background: var(--ink); color: #fff; border-color: var(--ink); box-shadow: 0 4px 14px rgba(0,0,0,.16); }
+  .works-tab .tab-ico { font-size: 17px; }
+  .works-tab .tab-num { font-size: 11px; opacity: .75; font-weight: 600; }
+  @media (max-width: 560px) { .works-tab { flex-direction: column; gap: 4px; padding: 12px 4px; font-size: 12px; } .works-tab .tab-ico { font-size: 19px; } .switcher-hint { font-size: 12.5px; } }
+  .w-panel { display: none; }
+  .w-panel.active { display: block; }
   .gallery-filter { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-bottom: 30px; }
   .filter-btn { padding: 9px 22px; border-radius: 999px; border: 1px solid rgba(0,0,0,.12); background: #fff; color: var(--gray); font-size: 13.5px; font-weight: 600; cursor: pointer; transition: all .22s; }
   .filter-btn:hover { color: var(--ink); border-color: rgba(0,0,0,.3); }
@@ -215,6 +229,7 @@
     <p>2 年新媒体全流程运营经验，深耕<strong>自动驾驶 / AI</strong> 与<strong>汽车</strong>行业。擅长多平台矩阵运营、短视频策划、直播体系搭建与 AI 辅助视觉创作——从文案到海报，从账号到直播间，独立完成品牌内容的全链路生产。</p>
     <div class="hero-btns">
       <a class="btn btn-blue" href="#works">查看作品</a>
+      <a class="btn btn-video" href="#" onclick="showPanel('videos');return false;">▶ 看视频作品</a>
       <a class="btn btn-ghost" href="#contact">联系我</a>
     </div>
   </div>
@@ -268,7 +283,18 @@
 
 <!-- 作品画廊 -->
 <section id="works">
-  <div class="sec-title reveal"><h2>作品画廊</h2><div class="en">Selected Works</div><div class="sec-note">点击任意作品可查看大图</div></div>
+  <div class="sec-title reveal"><h2>作品画廊</h2><div class="en">Selected Works</div><div class="sec-note">点击任意作品可查看大图 / 播放视频</div></div>
+  <div class="works-switcher reveal">
+    <div class="switcher-hint">👇 作品较多，可一键切换类型查看</div>
+    <div class="works-tabs">
+      <button class="works-tab active" data-p="posters"><span class="tab-ico">🖼️</span>海报作品<span class="tab-num">11</span></button>
+      <button class="works-tab" data-p="videos"><span class="tab-ico">🎬</span>视频作品<span class="tab-num">7</span></button>
+      <button class="works-tab" data-p="posts"><span class="tab-ico">📝</span>图文推送<span class="tab-num">3</span></button>
+    </div>
+  </div>
+
+  <!-- 面板1：海报 -->
+  <div class="w-panel active" id="panel-posters">
   <div class="gallery-filter reveal">
     <button class="filter-btn active" data-f="all">全部作品</button>
     <button class="filter-btn" data-f="brand">海外发布传播</button>
@@ -289,10 +315,11 @@
     <div class="g-item" data-cat="honor"><img loading="lazy" src="works/awards.jpg" alt="品牌荣誉盘点长图"><div class="g-overlay"><span class="g-cat">品牌荣誉内容</span><h3>品牌年度荣誉盘点长图（奖项合集）</h3><span class="expand">⤢</span></div></div>
     <div class="g-item" data-cat="travel"><img loading="lazy" src="works/srilanka.jpg" alt="斯里兰卡旅行线路海报"><div class="g-overlay"><span class="g-cat">旅行内容创作</span><h3>《斯里兰卡 · 极具魅力的生态教室》线路种草海报</h3><span class="expand">⤢</span></div></div>
   </div>
+  </div><!-- /panel-posters -->
 
-  <!-- 视频作品 -->
-  <div style="margin-top: 72px;">
-    <div class="sec-title reveal"><h2>AI 视频创作</h2><div class="en">AI Video Works</div><div class="sec-note">点击封面即可播放</div></div>
+  <!-- 面板2：视频 -->
+  <div class="w-panel" id="panel-videos">
+    <div class="sec-title reveal"><h2>视频作品</h2><div class="en">Video Works</div><div class="sec-note">点击封面即可播放 · 建议 Wi-Fi 观看</div></div>
     <div class="video-grid reveal">
       <div class="v-card" onclick="openVideo('works/video_wuyi.mp4')">
         <img loading="lazy" src="works/poster_wuyi.jpg" alt="MOGOBUS 五一快线 AI 宣传片">
@@ -344,8 +371,10 @@
         <div class="v-info"><span class="v-tag">产品宣传片</span><h3>PICKYISH · 酒红丝绒发箍产品宣传片（竖屏）</h3></div>
       </div>
     </div>
-  </div>
+  </div><!-- /panel-videos -->
 
+  <!-- 面板3：图文 -->
+  <div class="w-panel" id="panel-posts">
   <!-- 微信推文 -->
   <div class="posts-grid reveal">
     <div class="post-card">
@@ -367,6 +396,7 @@
       <a class="p-link" href="javascript:void(0)" onclick="openLB('works/srilanka.jpg')">查看海报 ↗</a>
     </div>
   </div>
+  </div><!-- /panel-posts -->
 </section>
 
 <!-- 项目成果 -->
@@ -466,6 +496,18 @@
     entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('show'); io.unobserve(e.target); } });
   }, { threshold: 0.1 });
   document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  // 作品类型切换（海报 / 视频 / 图文）
+  function showPanel(name) {
+    document.querySelectorAll('.w-panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + name));
+    document.querySelectorAll('.works-tab').forEach(t => t.classList.toggle('active', t.dataset.p === name));
+    // 面板内元素补触发入场动画
+    document.querySelectorAll('#panel-' + name + ' .reveal').forEach(el => el.classList.add('show'));
+    // 滚动到切换器位置，让切换后的内容立即出现在视口（避开固定导航）
+    const sw = document.querySelector('.works-switcher');
+    if (sw) window.scrollTo({ top: sw.getBoundingClientRect().top + window.scrollY - 76, behavior: 'smooth' });
+  }
+  document.querySelectorAll('.works-tab').forEach(t => t.addEventListener('click', () => showPanel(t.dataset.p)));
 
   // 画廊筛选
   document.querySelectorAll('.filter-btn').forEach(btn => {
